@@ -100,6 +100,9 @@ const fmtDate = (d: string) => new Date(d).toLocaleDateString('es-CL', { day: '2
                       <p class="winner-name">
                         {c.ganadorFallbackNombre ?? '¡Ya tenemos un ganador!'}
                       </p>
+                      {!c.ganadorFallbackNombre && c.ganadorOrdenId && (
+                        <p class="winner-ticket">Ticket #{c.ganadorOrdenId.slice(0, 8).toUpperCase()}</p>
+                      )}
                     </div>
                   </div>
                 )}
@@ -259,6 +262,7 @@ const fmtDate = (d: string) => new Date(d).toLocaleDateString('es-CL', { day: '2
   .winner-icon { font-size: 1.5rem; }
   .winner-label { font-size: .75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
   .winner-name { font-size: .9375rem; font-weight: 700; color: var(--text); }
+  .winner-ticket { font-size: .8rem; color: var(--text-muted); font-family: monospace; margin-top: .125rem; }
 
   .concurso-card__meta { font-size: .8rem; color: var(--text-muted); }
 
