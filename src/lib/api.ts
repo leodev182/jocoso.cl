@@ -233,7 +233,7 @@ export async function deleteAddress(id: string): Promise<void> {
 export interface OrderItemInput { variantId: string; quantity: number; }
 
 // Crea la orden (POST /orders). Devuelve la orden con su id.
-export async function createOrder(data: { items: OrderItemInput[]; addressId?: string }): Promise<{ id: string }> {
+export async function createOrder(data: { items: OrderItemInput[]; addressId?: string; deliveryMethod?: 'SHIPPING' | 'PICKUP' }): Promise<{ id: string }> {
   const res = await authedFetch('/orders', { method: 'POST', headers: JSON_HEADERS, body: JSON.stringify(data) });
   if (!res.ok) throw new Error(await parseError(res, 'No se pudo crear el pedido'));
   return res.json();

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import RequireAuth from '../components/auth/RequireAuth.astro';
 import AddressForm from '../components/account/AddressForm.astro';
+import { STORE_PICKUP } from '../lib/store';
 ---
 
 <Base title="Checkout" robots="noindex, nofollow">
@@ -12,8 +13,34 @@ import AddressForm from '../components/account/AddressForm.astro';
     <div class="checkout-layout">
       <!-- ── Columna principal ── -->
       <div class="checkout-main">
-        <!-- Dirección de envío -->
+        <!-- Método de entrega -->
         <div class="card">
+          <h2>Método de Entrega</h2>
+          <div class="pay-list" id="delivery-list">
+            <label class="pay-option selected" data-delivery="SHIPPING">
+              <input type="radio" name="delivery" value="SHIPPING" checked />
+              <div>
+                <span class="po-title">Envío a domicilio</span>
+                <span class="po-desc">Despacho por Starken, el costo se coordina al despachar</span>
+              </div>
+            </label>
+            <label class="pay-option" data-delivery="PICKUP">
+              <input type="radio" name="delivery" value="PICKUP" />
+              <div>
+                <span class="po-title">Retiro en tienda</span>
+                <span class="po-desc">Gratis</span>
+              </div>
+            </label>
+          </div>
+          <div class="pickup-info" id="pickup-info" hidden>
+            {STORE_PICKUP.address && <p><strong>Dirección:</strong> {STORE_PICKUP.address}</p>}
+            {STORE_PICKUP.hours && <p><strong>Horario:</strong> {STORE_PICKUP.hours}</p>}
+            <a class="pickup-wa" href={STORE_PICKUP.whatsapp} target="_blank" rel="noopener">Consultas por WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- Dirección de envío -->
+        <div class="card" id="address-card">
           <h2>Dirección de Envío</h2>
           <p class="loading" id="addr-loading">Cargando direcciones…</p>
           <div id="address-list" class="address-list"></div>
@@ -25,7 +52,7 @@ import AddressForm from '../components/account/AddressForm.astro';
         <div class="card">
           <h2>Método de Pago</h2>
           <p class="card-sub">Selecciona el método de pago</p>
-          <div class="pay-list">
+          <div class="pay-list" id="pay-list">
             <label class="pay-option selected">
               <input type="radio" name="pay" value="mercadopago" checked />
               <div>
@@ -47,7 +74,7 @@ import AddressForm from '../components/account/AddressForm.astro';
             <span>Subtotal</span>
             <span id="summary-subtotal"></span>
           </div>
-          <p class="summary-note">El costo de envío se coordina al despachar (Starken).</p>
+          <p class="summary-note" id="summary-note">El costo de envío se coordina al despachar (Starken).</p>
           <button class="btn-order" id="create-order" disabled>Crear Pedido</button>
           <p class="order-hint" id="order-hint">Agrega una dirección para continuar.</p>
         </div>
@@ -146,6 +173,10 @@ import AddressForm from '../components/account/AddressForm.astro';
 
   /* Métodos de pago */
   .pay-list { display: flex; flex-direction: column; gap: 12px; }
+  .pickup-wa { color: var(--accent); font-weight: 700; width: fit-content; }
+  .pickup-wa:hover { text-decoration: underline; }
+  .pickup-info { margin-top: 16px; padding: 14px 16px; border-radius: 10px; font-size: 0.88rem; color: var(--text);
+    background: color-mix(in srgb, var(--accent) 8%, transparent); display: flex; flex-direction: column; gap: 6px; }
   .pay-option {
     display: flex;
     align-items: center;
@@ -218,9 +249,13 @@ import AddressForm from '../components/account/AddressForm.astro';
   const addrForm   = document.querySelector<HTMLFormElement>('[data-address-form]')!;
   const orderBtn   = $('create-order') as HTMLButtonElement;
   const orderHint  = $('order-hint');
+  const addrCard   = $('address-card');
+  const pickupInfo = $('pickup-info');
+  const summaryNote = $('summary-note');
 
   let addresses: Address[] = [];
   let selectedAddressId: string | null = null;
+  let deliveryMethod: 'SHIPPING' | 'PICKUP' = 'SHIPPING';
 
   // ── Resumen del carrito ──
   function renderSummary() {
@@ -293,22 +328,26 @@ import AddressForm from '../components/account/AddressForm.astro';
   // ── Habilitar/deshabilitar "Crear Pedido" ──
   function refreshButton() {
     const hasItems = cartStore.get().length > 0;
-    const ok = hasItems && !!selectedAddressId;
+    const needsAddress = deliveryMethod === 'SHIPPING';
+    const ok = hasItems && (!needsAddress || !!selectedAddressId);
     orderBtn.disabled = !ok;
     if (!hasItems) orderHint.textContent = 'Tu carrito está vacío.';
-    else if (!selectedAddressId) orderHint.textContent = 'Elige una dirección para continuar.';
+    else if (needsAddress && !selectedAddressId) orderHint.textContent = 'Elige una dirección para continuar.';
     else orderHint.textContent = '';
   }
 
   // ── Crear pedido → iniciar pago → redirigir a MercadoPago ──
   orderBtn.addEventListener('click', async () => {
     const items = cartStore.get().map((i) => ({ variantId: i.variantId, quantity: i.cantidad }));
-    if (!items.length || !selectedAddressId) return;
+    const isPickup = deliveryMethod === 'PICKUP';
+    if (!items.length || (!isPickup && !selectedAddressId)) return;
 
     orderBtn.disabled = true;
     orderBtn.textContent = 'Procesando…';
     try {
-      const order = await createOrder({ items, addressId: selectedAddressId });
+      const order = await createOrder(isPickup
+        ? { items, deliveryMethod: 'PICKUP' }
+        : { items, deliveryMethod: 'SHIPPING', addressId: selectedAddressId! });
       const payment = await initiatePayment(order.id);
       location.href = payment.checkoutUrl; // a MercadoPago
     } catch (err) {
@@ -318,10 +357,24 @@ import AddressForm from '../components/account/AddressForm.astro';
     }
   });
 
-  // Método de pago (visual, solo MercadoPago por ahora)
-  document.querySelectorAll<HTMLElement>('.pay-option').forEach((opt) => {
+  // Método de entrega: retiro en tienda oculta la dirección
+  document.querySelectorAll<HTMLElement>('#delivery-list .pay-option').forEach((opt) => {
     opt.addEventListener('click', () => {
-      document.querySelectorAll('.pay-option').forEach((o) => o.classList.remove('selected'));
+      document.querySelectorAll('#delivery-list .pay-option').forEach((o) => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      deliveryMethod = opt.dataset.delivery as 'SHIPPING' | 'PICKUP';
+      const isPickup = deliveryMethod === 'PICKUP';
+      addrCard.hidden = isPickup;
+      pickupInfo.hidden = !isPickup;
+      summaryNote.textContent = isPickup ? 'Retiro en tienda sin costo.' : 'El costo de envío se coordina al despachar (Starken).';
+      refreshButton();
+    });
+  });
+
+  // Método de pago (visual, solo MercadoPago por ahora)
+  document.querySelectorAll<HTMLElement>('#pay-list .pay-option').forEach((opt) => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('#pay-list .pay-option').forEach((o) => o.classList.remove('selected'));
       opt.classList.add('selected');
     });
   });
