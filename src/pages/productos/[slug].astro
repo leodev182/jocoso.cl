@@ -478,6 +478,8 @@ const galleryImages = firstVarImages.length ? firstVarImages : images;
       imagen: product.imagen,
       slug: product.slug || null,
       sku: selected.sku,
+    }, {
+      variante: document.querySelector('.variant.active')?.getAttribute('title') ?? null,
     });
     if (cartLabel) cartLabel.textContent = '✓ Agregado';
     addBtn.classList.add('added');
