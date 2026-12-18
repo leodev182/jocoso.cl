@@ -161,6 +161,7 @@ const navLinks = [
   {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
   <div class="mobile-divider"></div>
   <a href="/cuenta">Mi cuenta</a>
+  <a href="/cuenta/favoritos">Favoritos</a>
 </div>
 
 <style>
@@ -531,11 +532,21 @@ const navLinks = [
   /* ── Responsive ── */
   @media (max-width: 767px) {
     .main-bar-inner {
-      grid-template-columns: auto auto;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      padding: 0 16px;
     }
+    .logo-img { height: 40px; max-width: 120px; }
+    .nav-actions { justify-self: end; }
     .search-wrap { display: none; }
+    .sub-links { display: none; }
     .mobile-search-toggle { display: flex; }
     .hamburger { display: flex; }
+  }
+
+  /* Pantallas muy angostas: favoritos pasa al menú hamburguesa */
+  @media (max-width: 380px) {
+    #wish-btn { display: none; }
   }
 </style>
 

@@ -3,6 +3,7 @@ import Navbar from '../components/layout/Navbar.astro';
 import Footer from '../components/layout/Footer.astro';
 import LoadingScreen from '../components/ui/LoadingScreen.astro';
 import PromoModal from '../components/ui/PromoModal.astro';
+import CartAddedModal from '../components/ui/CartAddedModal.astro';
 
 interface Props {
   title: string;
@@ -42,6 +43,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://jocoso.cl')
   <body>
     <LoadingScreen />
     <PromoModal />
+    <CartAddedModal />
     <!-- Fondo animado de luces difuminadas -->
     <div class="scene" aria-hidden="true">
       <div class="scene__blob scene__blob--1"></div>

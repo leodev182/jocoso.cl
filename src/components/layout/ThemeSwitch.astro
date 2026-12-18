@@ -64,6 +64,11 @@
   input:checked ~ .track .thumb {
     transform: translateX(20px);
   }
+
+  /* En celular solo el interruptor, sin íconos de sol y luna */
+  @media (max-width: 767px) {
+    .sw-icon { display: none; }
+  }
 </style>
 
 <script>

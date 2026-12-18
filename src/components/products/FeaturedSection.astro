@@ -253,6 +253,8 @@ const spotHref    = spotlight ? `/productos/${spotlight.slug ?? spotlight.id}` :
   @media (max-width: 480px) {
     .featured-section { padding: 32px 0; }
     .featured-inner { padding: 0 16px; gap: 0; }
+    .sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .sc-grid :global(.sc-card) { width: 100%; }
   }
 </style>
 

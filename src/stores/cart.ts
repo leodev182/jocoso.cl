@@ -23,7 +23,14 @@ function persist(items: CartItem[]) {
   cartStore.set(items);
 }
 
-export function addToCart(item: CartItem) {
+export interface CartAddedDetail {
+  item: CartItem;
+  variante: string | null;
+  count: number;
+  total: number;
+}
+
+export function addToCart(item: CartItem, meta: { variante?: string | null } = {}) {
   const current = cartStore.get();
   const existing = current.find(i => i.variantId === item.variantId);
   if (existing) {
@@ -31,6 +38,9 @@ export function addToCart(item: CartItem) {
   } else {
     persist([...current, item]);
   }
+  window.dispatchEvent(new CustomEvent<CartAddedDetail>('cart:added', {
+    detail: { item, variante: meta.variante ?? null, count: cartCount(), total: cartTotal() },
+  }));
 }
 
 export function removeFromCart(variantId: string) {

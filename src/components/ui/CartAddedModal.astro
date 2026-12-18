@@ -1,0 +1,160 @@
+<dialog id="cart-added" class="ca" aria-labelledby="ca-title">
+  <div class="ca-head">
+    <span class="ca-check" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    </span>
+    <h2 id="ca-title" class="ca-title">Agregado al carrito</h2>
+    <button type="button" class="ca-close" data-ca-close aria-label="Cerrar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="ca-item">
+    <div class="ca-thumb"><img id="ca-img" src="" alt="" /></div>
+    <div class="ca-info">
+      <p class="ca-name" id="ca-name"></p>
+      <p class="ca-meta" id="ca-meta"></p>
+    </div>
+    <p class="ca-price" id="ca-price"></p>
+  </div>
+
+  <p class="ca-summary" id="ca-summary"></p>
+
+  <div class="ca-actions">
+    <button type="button" class="ca-btn ca-btn--ghost" data-ca-close>Seguir comprando</button>
+    <a href="/carrito" class="ca-btn ca-btn--primary" id="ca-go">Ir al carrito</a>
+  </div>
+</dialog>
+
+<style>
+  .ca {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    width: min(440px, calc(100vw - 32px));
+    padding: 20px;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    color: var(--text);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  }
+  .ca::backdrop {
+    background: rgba(2, 14, 34, 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .ca[open] { animation: ca-in 260ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .ca[open]::backdrop { animation: ca-fade 200ms ease; }
+  @keyframes ca-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+  @keyframes ca-fade { from { opacity: 0; } to { opacity: 1; } }
+
+  .ca-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .ca-check {
+    display: grid; place-items: center;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--success); color: #062b14;
+    flex-shrink: 0;
+  }
+  .ca-title { font-size: 1rem; font-weight: 800; margin: 0; flex: 1; }
+  .ca-close {
+    display: grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: none; border: none; color: var(--text-muted); cursor: pointer;
+  }
+  .ca-close:hover { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
+
+  .ca-item {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+  }
+  .ca-thumb {
+    width: 64px; height: 64px; border-radius: 8px;
+    background: #fff; display: grid; place-items: center; overflow: hidden;
+  }
+  .ca-thumb img { width: 100%; height: 100%; object-fit: contain; }
+  .ca-info { min-width: 0; }
+  .ca-name {
+    margin: 0; font-size: 0.88rem; font-weight: 600; line-height: 1.3;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .ca-meta { margin: 4px 0 0; font-size: 0.78rem; color: var(--text-muted); }
+  .ca-price { margin: 0; font-weight: 800; font-size: 0.95rem; white-space: nowrap; }
+
+  .ca-summary { margin: 14px 2px 0; font-size: 0.82rem; color: var(--text-muted); }
+
+  .ca-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  .ca-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 12px 16px; border-radius: 999px;
+    font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .ca-btn--ghost { background: none; border: 1.5px solid color-mix(in srgb, var(--text) 20%, transparent); color: var(--text); }
+  .ca-btn--ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .ca-btn--primary { background: var(--accent); border: 1.5px solid var(--accent); color: var(--on-accent); }
+  .ca-btn--primary:hover { filter: brightness(1.08); }
+  .ca-btn:focus-visible, .ca-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Mobile: hoja que sube desde abajo */
+  @media (max-width: 560px) {
+    .ca {
+      width: 100%;
+      max-width: none;
+      margin: auto 0 0;
+      border-radius: 18px 18px 0 0;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+    .ca[open] { animation-name: ca-up; }
+    @keyframes ca-up { from { transform: translateY(100%); } to { transform: none; } }
+    .ca-actions { grid-template-columns: 1fr; }
+    .ca-btn--primary { order: -1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ca[open], .ca[open]::backdrop { animation: none; }
+  }
+</style>
+
+<script>
+  import type { CartAddedDetail } from '../../stores/cart';
+
+  const dialog = document.getElementById('cart-added') as HTMLDialogElement | null;
+  const fmt = (n: number) => `$ ${n.toLocaleString('es-CL')}`;
+
+  if (dialog) {
+    const img = dialog.querySelector<HTMLImageElement>('#ca-img')!;
+    const name = dialog.querySelector('#ca-name')!;
+    const meta = dialog.querySelector('#ca-meta')!;
+    const price = dialog.querySelector('#ca-price')!;
+    const summary = dialog.querySelector('#ca-summary')!;
+    const goBtn = dialog.querySelector<HTMLAnchorElement>('#ca-go')!;
+
+    window.addEventListener('cart:added', (e) => {
+      const { item, variante, count, total } = (e as CustomEvent<CartAddedDetail>).detail;
+      img.src = item.imagen;
+      img.alt = item.nombre;
+      name.textContent = item.nombre;
+      meta.textContent = [variante, `Cantidad: ${item.cantidad}`].filter(Boolean).join(' · ');
+      price.textContent = fmt(item.precio * item.cantidad);
+      summary.textContent = `Tu carrito: ${count} ${count === 1 ? 'producto' : 'productos'} · ${fmt(total)}`;
+      if (!dialog.open) dialog.showModal();
+      goBtn.focus();
+    });
+
+    dialog.querySelectorAll('[data-ca-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
+    // Click en el fondo (fuera de la caja) cierra
+    dialog.addEventListener('click', (e) => {
+      if (e.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) dialog.close();
+    });
+  }
+</script>
