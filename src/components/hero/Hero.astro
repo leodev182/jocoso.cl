@@ -1,6 +1,6 @@
 ---
 import Button from '../ui/Button.astro';
-import HeroCarousel from './HeroCarousel.astro';
+import HeroScene from './HeroScene.astro';
 ---
 
 <!-- hero-section da el fondo full-width; hero limita el ancho del contenido -->
@@ -26,7 +26,7 @@ import HeroCarousel from './HeroCarousel.astro';
     </div>
 
     <div class="hero-visual">
-      <HeroCarousel size={300} />
+      <HeroScene />
     </div>
   </div>
 </section>
@@ -56,8 +56,12 @@ import HeroCarousel from './HeroCarousel.astro';
     width: 100%;
   }
 
-  /* oculto en mobile, se muestra en desktop */
-  .hero-visual { display: none; }
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 380px;
+  }
 
   /* Desktop */
   @media (min-width: 769px) {
@@ -76,10 +80,9 @@ import HeroCarousel from './HeroCarousel.astro';
     .hero-sub    { max-width: 520px; }
     .hero-ctas   { justify-content: flex-start; }
     .hero-visual {
-      display: flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      flex: 1 1 520px;
+      max-width: 560px;
     }
   }
 
@@ -221,11 +224,6 @@ import HeroCarousel from './HeroCarousel.astro';
   :global([data-theme="light"]) .hero-ctas :global(.btn.ghost):hover {
     border-color: #1CC8E5;
     color: #05204A;
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50%       { transform: translateY(-16px); }
   }
 
   /* ── Responsive ── */
