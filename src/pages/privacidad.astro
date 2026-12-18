@@ -1,0 +1,164 @@
+---
+import Base from '../layouts/Base.astro';
+import { LEGAL } from '../lib/legal';
+import { STORE_PICKUP } from '../lib/store';
+
+const datos = [
+  {
+    que: 'Cuenta: nombre, email e identificador de Google',
+    para: 'Crear y administrar tu cuenta e iniciar sesión con Google.',
+    base: 'Ejecución del contrato de compra y uso del sitio.',
+  },
+  {
+    que: 'Perfil: teléfono (opcional)',
+    para: 'Contactarte sobre tus pedidos.',
+    base: 'Ejecución del contrato.',
+  },
+  {
+    que: 'Direcciones: nombre, RUT, email, teléfono y dirección de despacho',
+    para: 'Despachar tus compras y emitir la documentación tributaria.',
+    base: 'Ejecución del contrato y cumplimiento de obligaciones legales.',
+  },
+  {
+    que: 'Pedidos: productos, montos, método de entrega y estado del pago',
+    para: 'Procesar, despachar y dar soporte a tus compras.',
+    base: 'Ejecución del contrato y obligaciones legales (tributarias y del consumidor).',
+  },
+  {
+    que: 'Concursos: participación asociada a tus pedidos',
+    para: 'Administrar el concurso y contactar al ganador.',
+    base: 'Ejecución de las bases del concurso.',
+  },
+  {
+    que: 'Formulario de contacto: nombre, email, teléfono (opcional) y mensaje',
+    para: 'Responder tu consulta.',
+    base: 'Tu consentimiento, que entregas al enviar el formulario.',
+  },
+  {
+    que: 'Favoritos y productos vistos estando en tu cuenta',
+    para: 'Guardar tu lista de favoritos y calcular los productos más vistos.',
+    base: 'Ejecución del contrato e interés legítimo.',
+  },
+  {
+    que: 'Registros técnicos: dirección IP y navegador en acciones de cuenta y administración',
+    para: 'Seguridad del sitio y prevención de fraude.',
+    base: 'Interés legítimo en proteger el sitio y a sus usuarios.',
+  },
+];
+
+const terceros = [
+  { quien: 'Google', para: 'Inicio de sesión con tu cuenta de Google.' },
+  { quien: 'MercadoPago', para: 'Procesar los pagos. Los datos de tu tarjeta los ingresas directamente en MercadoPago; jocoso.cl no los ve ni los guarda.' },
+  { quien: 'Starken u otro courier', para: 'Entregar tu pedido (nombre, dirección y teléfono de despacho).' },
+  { quien: 'MercadoLibre', para: 'Solo si compras a través de nuestras publicaciones en MercadoLibre.' },
+  { quien: 'Resend', para: 'Envío de correos (confirmación de pedido, respuestas de contacto).' },
+  { quien: 'DigitalOcean', para: 'Servidores donde se aloja la base de datos (Alemania).' },
+  { quien: 'Vercel', para: 'Alojamiento del sitio web (Estados Unidos).' },
+  { quien: 'Sentry', para: 'Registro de errores técnicos para corregir fallas del sitio.' },
+];
+---
+
+<Base title="Política de privacidad" description="Cómo jocoso.cl recolecta, usa y protege tus datos personales, y cómo ejercer tus derechos.">
+  <article class="legal">
+    <h1>Política de privacidad</h1>
+    <p class="updated">Última actualización: {LEGAL.updatedAt}</p>
+
+    <p>
+      En jocoso.cl tratamos tus datos personales solo para lo necesario para venderte y despacharte productos,
+      y conforme a la Ley N° 19.628 sobre protección de la vida privada y la Ley N° 21.719 que la reforma.
+      Esta política explica qué datos usamos, para qué, con quién los compartimos y cómo ejercer tus derechos.
+    </p>
+
+    <h2>1. Responsable de tus datos</h2>
+    <p>
+      {LEGAL.responsable}{LEGAL.rut && <>, RUT {LEGAL.rut}</>}, que opera la tienda jocoso.cl, con domicilio en {STORE_PICKUP.address}.
+      Para cualquier consulta sobre tus datos escríbenos a <a href={`mailto:${LEGAL.privacyEmail}`}>{LEGAL.privacyEmail}</a>.
+    </p>
+
+    <h2>2. Qué datos tratamos y para qué</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Datos</th><th>Finalidad</th><th>Base legal</th></tr></thead>
+        <tbody>
+          {datos.map((d) => <tr><td>{d.que}</td><td>{d.para}</td><td>{d.base}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p>No usamos tus datos para publicidad de terceros, no los vendemos y no tomamos decisiones automatizadas sobre ti.</p>
+
+    <h2>3. Con quién los compartimos</h2>
+    <p>Compartimos datos solo con proveedores que nos ayudan a operar la tienda, y solo lo necesario para cada servicio:</p>
+    <ul>
+      {terceros.map((t) => <li><strong>{t.quien}:</strong> {t.para}</li>)}
+    </ul>
+    <p>
+      Algunos de estos proveedores almacenan datos fuera de Chile (Alemania y Estados Unidos). Elegimos proveedores
+      que aplican medidas de seguridad y compromisos contractuales de protección de datos. También podemos entregar
+      datos a autoridades cuando una ley o resolución judicial lo exija.
+    </p>
+
+    <h2>4. Cuánto tiempo los guardamos</h2>
+    <ul>
+      <li><strong>Cuenta y direcciones:</strong> mientras tu cuenta esté activa. Puedes pedir eliminarla en cualquier momento.</li>
+      <li><strong>Pedidos y pagos:</strong> 6 años desde la compra, por obligaciones tributarias. Si eliminas tu cuenta, conservamos solo lo necesario para cumplirlas.</li>
+      <li><strong>Mensajes de contacto:</strong> hasta resolver tu consulta y un máximo de 12 meses.</li>
+      <li><strong>Registros técnicos de seguridad (IP y navegador):</strong> 2 meses, luego se eliminan automáticamente.</li>
+    </ul>
+
+    <h2>5. Cookies y almacenamiento en tu navegador</h2>
+    <p>
+      No usamos cookies de publicidad ni de analítica. El sitio guarda en tu navegador solo lo necesario para funcionar:
+      tu sesión, carrito y favoritos (se borran al cerrar la pestaña) y tu preferencia de tema claro u oscuro.
+      Al iniciar sesión con Google, Google puede usar sus propias cookies según su política de privacidad.
+    </p>
+
+    <h2>6. Tus derechos</h2>
+    <p>Puedes ejercer en cualquier momento tus derechos de:</p>
+    <ul>
+      <li><strong>Acceso:</strong> saber qué datos tuyos tenemos y cómo los usamos.</li>
+      <li><strong>Rectificación:</strong> corregir datos inexactos o incompletos. Tu perfil y direcciones los puedes editar tú mismo en <a href="/cuenta">Mi cuenta</a>.</li>
+      <li><strong>Supresión:</strong> pedir que eliminemos tus datos, salvo los que debamos conservar por ley.</li>
+      <li><strong>Oposición:</strong> oponerte a usos basados en interés legítimo.</li>
+      <li><strong>Portabilidad:</strong> recibir tus datos en un formato estructurado y de uso común.</li>
+      <li><strong>Bloqueo:</strong> pedir que suspendamos temporalmente el uso de tus datos.</li>
+    </ul>
+    <p>
+      Para ejercerlos escríbenos a <a href={`mailto:${LEGAL.privacyEmail}`}>{LEGAL.privacyEmail}</a> desde el email de tu cuenta,
+      indicando qué derecho quieres ejercer. Es gratuito y te responderemos dentro de 30 días corridos.
+      Si no quedas conforme con nuestra respuesta, puedes reclamar ante la Agencia de Protección de Datos Personales.
+    </p>
+
+    <h2>7. Seguridad</h2>
+    <p>
+      El sitio funciona sobre conexión cifrada (HTTPS), el acceso a la administración está restringido por roles,
+      las contraseñas se guardan cifradas y respaldamos la base de datos. Ningún sistema es 100% infalible: si
+      ocurre un incidente que afecte tus datos, te informaremos y lo notificaremos a la autoridad según la ley.
+    </p>
+
+    <h2>8. Menores de edad</h2>
+    <p>
+      jocoso.cl no está dirigido a menores de 14 años y no recolectamos sus datos de forma intencional. Si eres padre,
+      madre o tutor y crees que un menor nos entregó datos, escríbenos para eliminarlos.
+    </p>
+
+    <h2>9. Cambios a esta política</h2>
+    <p>
+      Si cambiamos esta política publicaremos la nueva versión en esta página con su fecha de actualización.
+      Si el cambio es importante, te avisaremos por email.
+    </p>
+  </article>
+</Base>
+
+<style>
+  .legal { max-width: 820px; margin: 0 auto; padding: 32px 24px 64px; color: var(--text); line-height: 1.65; font-size: 0.95rem; }
+  .legal h1 { font-size: 1.8rem; font-weight: 800; }
+  .updated { color: var(--text-muted); font-size: 0.85rem; margin: 4px 0 24px; }
+  .legal h2 { font-size: 1.15rem; font-weight: 800; margin: 32px 0 10px; }
+  .legal p { margin-bottom: 12px; }
+  .legal ul { padding-left: 20px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .legal a { color: var(--accent); }
+  .table-wrap { overflow-x: auto; margin-bottom: 12px; }
+  .legal table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 560px; }
+  .legal th, .legal td { text-align: left; padding: 10px 12px; border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent); vertical-align: top; }
+  .legal th { color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+</style>

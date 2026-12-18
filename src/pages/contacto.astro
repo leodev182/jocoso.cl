@@ -1,53 +1,144 @@
 ---
 import Base from '../layouts/Base.astro';
-import GameController from '../components/ui/GameController.astro';
+import { STORE_PICKUP } from '../lib/store';
 ---
 
-<Base title="Contacto">
-  <div class="soon-wrap">
-    <div class="soon-scene">
-      <GameController size={520} />
-      <div class="soon-pill">Coming Soon</div>
+<Base title="Contacto" description="Escríbenos o visítanos en Padre Alonso de Ovalle 1060, local 139 (Mall Chino), Santiago.">
+  <section class="contact">
+    <h1 class="contact-title">Contacto</h1>
+    <p class="contact-sub">¿Dudas sobre un producto, un pedido o compras al por mayor? Escríbenos y te respondemos a la brevedad.</p>
+
+    <div class="contact-layout">
+      <form class="card contact-form" id="contact-form" novalidate>
+        <div class="grid">
+          <label class="f"><span>Nombre *</span><input name="name" required minlength="2" maxlength="100" autocomplete="name" /></label>
+          <label class="f"><span>Email *</span><input name="email" type="email" required maxlength="254" autocomplete="email" /></label>
+          <label class="f f-full"><span>Teléfono</span><input name="phone" maxlength="20" placeholder="Opcional · +56 9 …" autocomplete="tel" /></label>
+          <label class="f f-full"><span>Mensaje *</span><textarea name="message" required minlength="10" maxlength="2000" rows="6"></textarea></label>
+          <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" name="privacyAccepted" required />
+          <span>Acepto que jocoso.cl use estos datos solo para responder mi consulta, según la <a href="/privacidad">política de privacidad</a>.</span>
+        </label>
+
+        <button type="submit" class="btn-send" id="contact-send">Enviar mensaje</button>
+        <p class="form-msg" id="contact-msg" role="status" hidden></p>
+      </form>
+
+      <aside class="card contact-info">
+        <h2>Visítanos</h2>
+        <p class="info-line"><strong>Dirección</strong>{STORE_PICKUP.address}</p>
+        <p class="info-line"><strong>Horario</strong>{STORE_PICKUP.hours}</p>
+        <a class="btn-wa" href={STORE_PICKUP.whatsapp} target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+        <a class="info-link" href="https://www.instagram.com/jocoso83" target="_blank" rel="noopener">Instagram @jocoso83</a>
+      </aside>
     </div>
-  </div>
+  </section>
 </Base>
 
 <style>
-  .soon-wrap {
-    min-height: calc(100dvh - var(--header-height));
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .contact { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+  .contact-title { font-size: 1.8rem; font-weight: 800; color: var(--text); }
+  .contact-sub { color: var(--text-muted); margin: 6px 0 24px; font-size: 0.95rem; }
+  .contact-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; align-items: start; }
+  .card {
+    background: var(--bg-elevated);
+    border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+    border-radius: var(--radius-md, 14px);
     padding: 24px;
   }
+  .card h2 { font-size: 1.15rem; font-weight: 800; color: var(--text); margin-bottom: 16px; }
 
-  /* Grid trick: ambos hijos comparten la misma celda → se superponen centrados */
-  .soon-scene {
-    display: grid;
-    place-items: center;
-  }
-  .soon-scene > * { grid-area: 1 / 1; }
-
-  .soon-pill {
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-    border-radius: 999px;
-    padding: 18px 52px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
-    font-weight: 800;
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .f { display: flex; flex-direction: column; gap: 4px; }
+  .f-full { grid-column: 1 / -1; }
+  .f span { font-size: 0.78rem; color: var(--text-muted); }
+  .f input, .f textarea {
+    background: var(--bg);
+    border: 1.5px solid color-mix(in srgb, var(--text) 12%, transparent);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
     color: var(--text);
-    white-space: nowrap;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    resize: vertical;
+    transition: border-color var(--transition);
   }
+  .f input:focus, .f textarea:focus { border-color: var(--accent); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-  @media (max-width: 600px) {
-    .soon-scene :global(svg) { width: 90vw !important; }
-    .soon-pill { font-size: 1rem; padding: 14px 32px; }
+  .consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; font-size: 0.82rem; color: var(--text-muted); cursor: pointer; }
+  .consent input { accent-color: var(--accent); width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; }
+  .consent a { color: var(--accent); }
+
+  .btn-send {
+    margin-top: 18px; padding: 12px 24px; border: none; border-radius: var(--radius-sm);
+    background: var(--accent); color: var(--on-accent);
+    font-family: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    transition: filter var(--transition);
+  }
+  .btn-send:hover { filter: brightness(1.08); }
+  .btn-send:disabled { opacity: 0.6; cursor: not-allowed; }
+  .form-msg { margin-top: 12px; font-size: 0.85rem; padding: 10px 12px; border-radius: var(--radius-sm); }
+  .form-msg.ok { color: var(--success); background: color-mix(in srgb, var(--success) 12%, transparent); }
+  .form-msg.err { color: var(--danger); background: var(--danger-bg); }
+
+  .info-line { display: flex; flex-direction: column; gap: 2px; margin-bottom: 14px; font-size: 0.9rem; color: var(--text); }
+  .info-line strong { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+  .btn-wa {
+    display: block; text-align: center; margin: 6px 0 12px; padding: 12px; border-radius: var(--radius-sm);
+    background: #25d366; color: #06290f; font-weight: 700; font-size: 0.9rem;
+    transition: filter var(--transition);
+  }
+  .btn-wa:hover { filter: brightness(1.06); }
+  .info-link { color: var(--accent); font-size: 0.88rem; font-weight: 600; }
+
+  @media (max-width: 800px) {
+    .contact-layout { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
   }
 </style>
+
+<script>
+  import { sendContactMessage } from '../lib/api';
+
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const btn  = document.getElementById('contact-send') as HTMLButtonElement;
+  const msg  = document.getElementById('contact-msg')!;
+
+  function show(text: string, ok: boolean) {
+    msg.textContent = text;
+    msg.className = `form-msg ${ok ? 'ok' : 'err'}`;
+    msg.hidden = false;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+    msg.hidden = true;
+    try {
+      await sendContactMessage({
+        name: String(data.get('name') ?? ''),
+        email: String(data.get('email') ?? ''),
+        phone: String(data.get('phone') ?? '') || undefined,
+        message: String(data.get('message') ?? ''),
+        privacyAccepted: data.get('privacyAccepted') === 'on',
+        website: String(data.get('website') ?? '') || undefined,
+      });
+      form.reset();
+      show('¡Mensaje enviado! Te responderemos a tu email lo antes posible.', true);
+    } catch (err) {
+      show(err instanceof Error ? err.message : 'No se pudo enviar el mensaje', false);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Enviar mensaje';
+    }
+  });
+</script>
