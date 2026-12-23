@@ -67,7 +67,20 @@ import Base from '../layouts/Base.astro';
   // Si ya hay sesión, no tiene sentido el login → manda a destino o home
   initAuth();
   const params = new URLSearchParams(location.search);
-  const redirectTo = params.get('redirect') || '/';
+  const redirectTo = safeRedirect(params.get('redirect'));
+
+  // Solo destinos dentro de jocoso.cl: evita que un link de login mande a un sitio falso
+  // (https://…, //…, /\…, javascript:…). Cualquier otro valor cae al inicio.
+  function safeRedirect(raw: string | null): string {
+    if (!raw) return '/';
+    try {
+      const url = new URL(raw, location.origin);
+      if (url.origin !== location.origin) return '/';
+      return url.pathname + url.search + url.hash;
+    } catch {
+      return '/';
+    }
+  }
   if (isAuthenticated()) location.replace(redirectTo);
 
   const errorEl = document.getElementById('login-error');
