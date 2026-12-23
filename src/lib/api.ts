@@ -363,16 +363,16 @@ export async function loginWithGoogle(idToken: string): Promise<AuthResponse> {
 }
 
 export interface ContactMessageInput {
-  name: string;
-  email: string;
   phone?: string;
   message: string;
   privacyAccepted: boolean;
+  captchaToken?: string;
   website?: string;
 }
 
 export async function sendContactMessage(data: ContactMessageInput): Promise<void> {
-  const res = await fetch(`${BASE}/contact`, { method: 'POST', headers: JSON_HEADERS, body: JSON.stringify(data) });
+  const res = await authedFetch('/contact', { method: 'POST', headers: JSON_HEADERS, body: JSON.stringify(data) });
+  if (res.status === 401) throw new Error('Tu sesión expiró. Vuelve a iniciar sesión para enviar el mensaje.');
   if (res.status === 429) throw new Error('Enviaste varios mensajes seguidos. Espera unos minutos e inténtalo de nuevo.');
   if (!res.ok) throw new Error(await parseError(res, 'No se pudo enviar el mensaje'));
 }
