@@ -1,0 +1,63 @@
+---
+import InfoPage from '../layouts/InfoPage.astro';
+import { LEGAL } from '../lib/legal';
+import { STORE_PICKUP, whatsappLink } from '../lib/store';
+---
+
+<InfoPage
+  title="Envíos y retiro"
+  description="Despacho a todo Chile por Starken, por pagar al recibir, o retiro gratis en nuestro local de Santiago."
+  intro="Elige al comprar cómo quieres recibir tu pedido."
+>
+  <div class="cards">
+    <section class="card">
+      <h2>Envío a domicilio</h2>
+      <ul>
+        <li>Despachamos a todo Chile por <strong>Starken</strong>.</li>
+        <li>Entregamos tu pedido a Starken en <strong>1 a 2 días hábiles</strong> desde que se confirma el pago.</li>
+        <li>El envío es <strong>por pagar</strong>: lo pagas a Starken al recibir tu paquete.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Retiro en tienda</h2>
+      <ul>
+        <li><strong>Gratis.</strong></li>
+        <li>Listo el <strong>mismo día hábil</strong> si pagas dentro del horario de la tienda. Si no, el día hábil siguiente.</li>
+        <li>{STORE_PICKUP.address}</li>
+        <li>{STORE_PICKUP.hours}</li>
+      </ul>
+    </section>
+  </div>
+
+  <h2>¿Cuánto cuesta el envío a domicilio?</h2>
+  <p>
+    Lo define Starken según tu comuna y el tamaño y peso del paquete. <strong>No está incluido en el total que pagas en la web.</strong>
+    Si quieres un valor aproximado antes de comprar,
+    <a href={whatsappLink('Hola, quiero saber cuánto cuesta el envío de un producto')} target="_blank" rel="noopener">pregúntanos por WhatsApp</a>
+    indicando el producto y tu comuna.
+  </p>
+
+  <h2>¿Cuánto demora en llegar?</h2>
+  <p>
+    A los 1 o 2 días hábiles de preparación se suma el tiempo de viaje de Starken, que depende de tu comuna.
+    Los sábados, domingos y festivos no cuentan como días hábiles.
+  </p>
+
+  <h2>¿Cómo sigo mi pedido?</h2>
+  <p>
+    En <a href="/cuenta/pedidos">Mis pedidos</a> ves su estado y, cuando esté disponible, el número de seguimiento.
+  </p>
+
+  <h2>¿Llegó dañado o incompleto?</h2>
+  <p>
+    Guarda el embalaje, sácale fotos y escríbenos apenas puedas. En <a href="/devoluciones">Devoluciones y garantía</a> te
+    explicamos cómo lo resolvemos.
+  </p>
+
+  <h2>¿Dudas con tu envío?</h2>
+  <p>
+    Escríbenos por <a href={whatsappLink('Hola, tengo una consulta sobre un envío')} target="_blank" rel="noopener">WhatsApp</a>
+    o a <a href={`mailto:${LEGAL.privacyEmail}`}>{LEGAL.privacyEmail}</a>.
+  </p>
+</InfoPage>

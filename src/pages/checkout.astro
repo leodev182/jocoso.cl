@@ -21,7 +21,7 @@ import { STORE_PICKUP } from '../lib/store';
               <input type="radio" name="delivery" value="SHIPPING" checked />
               <div>
                 <span class="po-title">Envío a domicilio</span>
-                <span class="po-desc">Despacho por Starken, el costo se coordina al despachar</span>
+                <span class="po-desc">Despacho por Starken, por pagar: pagas el envío al recibir</span>
               </div>
             </label>
             <label class="pay-option" data-delivery="PICKUP">
@@ -74,7 +74,8 @@ import { STORE_PICKUP } from '../lib/store';
             <span>Subtotal</span>
             <span id="summary-subtotal"></span>
           </div>
-          <p class="summary-note" id="summary-note">El costo de envío se coordina al despachar (Starken).</p>
+          <p class="summary-note" id="summary-note">El envío no está incluido: lo pagas a Starken al recibir.</p>
+          <p class="summary-note"><a href="/envios" target="_blank">Envíos</a> · <a href="/devoluciones" target="_blank">Devoluciones y garantía</a></p>
           <button class="btn-order" id="create-order" disabled>Crear Pedido</button>
           <p class="order-hint" id="order-hint">Agrega una dirección para continuar.</p>
         </div>
@@ -366,7 +367,7 @@ import { STORE_PICKUP } from '../lib/store';
       const isPickup = deliveryMethod === 'PICKUP';
       addrCard.hidden = isPickup;
       pickupInfo.hidden = !isPickup;
-      summaryNote.textContent = isPickup ? 'Retiro en tienda sin costo.' : 'El costo de envío se coordina al despachar (Starken).';
+      summaryNote.textContent = isPickup ? 'Retiro en tienda sin costo.' : 'El envío no está incluido: lo pagas a Starken al recibir.';
       refreshButton();
     });
   });

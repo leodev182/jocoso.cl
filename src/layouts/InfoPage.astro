@@ -1,0 +1,43 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  intro: string;
+}
+
+const { title, description, intro } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <article class="info">
+    <h1>{title}</h1>
+    <p class="intro">{intro}</p>
+    <slot />
+  </article>
+</Base>
+
+<style>
+  .info { max-width: 820px; margin: 0 auto; padding: 32px 24px 64px; color: var(--text); line-height: 1.65; font-size: 0.95rem; }
+  .info h1 { font-size: 1.8rem; font-weight: 800; line-height: 1.25; }
+  .info .intro { color: var(--text-muted); margin: 6px 0 24px; font-size: 1rem; }
+  .info :global(h2) { font-size: 1.15rem; font-weight: 800; margin: 32px 0 10px; }
+  .info :global(p) { margin-bottom: 12px; }
+  .info :global(ul),
+  .info :global(ol) { padding-left: 20px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .info :global(a) { color: var(--accent); }
+  .info :global(.cards) { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 12px; }
+  .info :global(.card) {
+    background: var(--glass-bg-alt);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+  }
+  .info :global(.card h2) { margin: 0 0 8px; }
+  .info :global(.card ul) { margin-bottom: 0; }
+
+  @media (max-width: 640px) {
+    .info :global(.cards) { grid-template-columns: 1fr; }
+  }
+</style>

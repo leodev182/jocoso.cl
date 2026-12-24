@@ -1,0 +1,81 @@
+---
+import InfoPage from '../layouts/InfoPage.astro';
+import { LEGAL } from '../lib/legal';
+import { STORE_PICKUP, whatsappLink } from '../lib/store';
+
+const whatsapp = whatsappLink('Hola, quiero hacer una devolución o usar la garantía de un pedido');
+---
+
+<InfoPage
+  title="Devoluciones y garantía"
+  description="10 días para arrepentirte de tu compra y 6 meses de garantía legal si el producto sale fallado."
+  intro="Qué puedes hacer si te arrepientes de tu compra o si el producto falla."
+>
+  <div class="cards">
+    <section class="card">
+      <h2>Me arrepentí</h2>
+      <ul>
+        <li>Tienes <strong>10 días</strong> desde que recibes el producto.</li>
+        <li>Te devolvemos el dinero.</li>
+        <li>El envío de vuelta lo pagas tú, o lo traes gratis a la tienda.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Llegó o salió fallado</h2>
+      <ul>
+        <li>Tienes <strong>6 meses</strong> desde que recibes el producto.</li>
+        <li>Tú eliges: reparación gratis, cambio o devolución del dinero.</li>
+        <li>El envío lo pagamos nosotros.</li>
+      </ul>
+    </section>
+  </div>
+
+  <h2>Si te arrepientes de la compra</h2>
+  <p>Es tu derecho a retracto en compras por internet. Para usarlo:</p>
+  <ul>
+    <li>Avísanos dentro de los 10 días siguientes a recibir el producto. No tienes que dar un motivo.</li>
+    <li>El producto debe estar <strong>sin uso y en buen estado</strong>.</li>
+    <li>Devuélvelo con su caja, manuales, accesorios y certificados.</li>
+  </ul>
+  <p>
+    Te devolvemos lo que pagaste por el producto lo antes posible, y siempre antes de 45 días desde tu aviso.
+  </p>
+  <p>
+    <strong>Al recibirlo lo revisamos.</strong> Si vuelve usado o dañado por tu causa, por ejemplo porque lo enviaste mal embalado,
+    no podemos aceptar la devolución y el daño corre por tu cuenta. Embálalo bien antes de enviarlo.
+  </p>
+
+  <h2>Si el producto está fallado</h2>
+  <p>
+    Es la garantía legal de los productos nuevos. Aplica si no funciona bien, si le faltan piezas o si no es lo que compraste.
+    Basta con acreditar tu compra: <strong>no necesitas la caja original</strong>. No cubre daños por golpes o mal uso.
+  </p>
+  <p>
+    Algunos productos tienen además una garantía más larga del fabricante, que se indica en su ficha. Esa garantía
+    no reemplaza a la legal: durante los primeros 6 meses puedes usar la que prefieras.
+  </p>
+
+  <h2>Cómo pedirlo</h2>
+  <ol>
+    <li>
+      Escríbenos por <a href={whatsapp} target="_blank" rel="noopener">WhatsApp</a>
+      o a <a href={`mailto:${LEGAL.privacyEmail}`}>{LEGAL.privacyEmail}</a>
+      con tu número de pedido, que está en <a href="/cuenta/pedidos">Mis pedidos</a>. Si está fallado, agrega fotos o un video.
+    </li>
+    <li>Coordinamos contigo cómo lo devuelves.</li>
+    <li>Lo revisamos y te confirmamos la devolución del dinero, el cambio o la reparación.</li>
+  </ol>
+  <p>
+    También puedes venir a la tienda: {STORE_PICKUP.address}. {STORE_PICKUP.hours}.
+  </p>
+
+  <h2>¿Compraste por Mercado Libre?</h2>
+  <p>Haz la devolución desde tu compra en Mercado Libre, que tiene su propio proceso.</p>
+
+  <h2>Si no quedas conforme</h2>
+  <p>
+    Escríbenos primero para buscar una solución. También puedes reclamar en el
+    <a href="https://www.sernac.cl" target="_blank" rel="noopener">SERNAC</a>.
+  </p>
+</InfoPage>

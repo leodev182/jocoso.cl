@@ -1,0 +1,113 @@
+---
+export const prerender = false;
+import Base from '../layouts/Base.astro';
+import { getAllStorefrontProducts } from '../lib/api';
+
+const LOGOS: Record<string, string> = {
+  corsair: '/images/brand/corsair.svg',
+  darkflash: '/images/brand/darkflash.svg',
+  meetion: '/images/brand/meetion.svg',
+};
+
+// Logos negros: necesitan placa clara para leerse en modo oscuro
+const DARK_LOGOS = ['darkflash', 'meetion'];
+
+const CATEGORY_LABELS: Record<string, string> = {
+  audifonos: 'Audífonos',
+  fuentes: 'Fuentes de poder',
+  gabinetes: 'Gabinetes',
+  keyboard: 'Teclados',
+  monitores: 'Monitores',
+  mousepad: 'Mousepads',
+  mouses: 'Mouse',
+  sillas: 'Sillas',
+  tvbox: 'TV Box',
+  ventilacion: 'Refrigeración',
+};
+
+const products = await getAllStorefrontProducts();
+const byBrand = new Map<string, { name: string; count: number; categories: Set<string> }>();
+for (const p of products) {
+  const name = p.brand?.trim();
+  if (!name) continue;
+  // El catálogo filtra por tag: solo se listan marcas cuyo tag existe en el producto
+  const slug = name.toLowerCase().replace(/\s+/g, '-');
+  if (!p.tags.some((t) => t.slug === slug)) continue;
+  const brand = byBrand.get(slug) ?? { name, count: 0, categories: new Set<string>() };
+  brand.count += 1;
+  for (const t of p.tags) {
+    if (CATEGORY_LABELS[t.slug]) brand.categories.add(CATEGORY_LABELS[t.slug]);
+  }
+  byBrand.set(slug, brand);
+}
+const brands = [...byBrand.entries()].sort(([, a], [, b]) => b.count - a.count || a.name.localeCompare(b.name));
+---
+
+<Base title="Marcas" description="Darkflash, Meetion, Aigo, Corsair y más: periféricos y componentes gamer con despacho a todo Chile.">
+  <section class="brands">
+    <h1>Marcas</h1>
+    <p class="intro">Elige una marca para ver sus productos.</p>
+
+    {brands.length > 0 ? (
+      <ul class="grid">
+        {brands.map(([slug, b]) => (
+          <li>
+            <a class="brand" href={`/productos?tag=${slug}`}>
+              <span class:list={['logo', { light: DARK_LOGOS.includes(slug) }]}>
+                {LOGOS[slug]
+                  ? <img src={LOGOS[slug]} alt={b.name} class:list={[{ lg: slug === 'corsair' }]} />
+                  : <span class="wordmark">{b.name}</span>}
+              </span>
+              <span class="count">{b.count} {b.count === 1 ? 'producto' : 'productos'}</span>
+              <span class="cats">{[...b.categories].sort().join(' · ')}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>No pudimos cargar las marcas. <a href="/productos">Ver el catálogo completo</a>.</p>
+    )}
+  </section>
+</Base>
+
+<style>
+  .brands { max-width: 1100px; margin: 0 auto; padding: 32px 24px 64px; color: var(--text); }
+  h1 { font-size: 1.8rem; font-weight: 800; }
+  .intro { color: var(--text-muted); margin: 6px 0 24px; }
+  .grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    background: var(--glass-bg-alt);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  .brand:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 104px;
+    margin-bottom: 20px;
+    border-radius: var(--radius-md);
+    background: #15181e;
+    color: #fff;
+  }
+  .logo.light { background: #eef2f5; }
+  .logo img { max-height: 48px; max-width: 80%; object-fit: contain; }
+  .logo img.lg { transform: scale(1.5); }
+  .wordmark { font-family: 'JetBrains Mono', monospace; font-size: 1.9rem; font-weight: 800; }
+  .count { font-weight: 700; color: var(--accent); }
+  .cats { margin-top: 4px; font-size: 0.85rem; color: var(--text-muted); }
+  .brands a:not(.brand) { color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand { transition: none; }
+    .brand:hover { transform: none; }
+  }
+</style>
