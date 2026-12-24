@@ -1,9 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 128 128">
-    <path d="M50.4 78.5a75.1 75.1 0 0 0-28.5 6.9l24.2-65.7c.7-2 1.9-3.2 3.4-3.2h29c1.5 0 2.7 1.2 3.4 3.2l24.2 65.7s-11.6-7-28.5-7L67 45.5c-.4-1.7-1.6-2.8-2.9-2.8-1.3 0-2.5 1.1-2.9 2.7L50.4 78.5Zm-1.1 28.2Zm-4.2-20.2c-2 6.6-.6 15.8 4.2 20.2a17.5 17.5 0 0 1 .2-.7 5.5 5.5 0 0 1 5.7-4.5c2.8.1 4.3 1.5 4.7 4.7.2 1.1.2 2.3.2 3.5v.4c0 2.7.7 5.2 2.2 7.4a13 13 0 0 0 5.7 4.9v-.3l-.2-.3c-1.8-5.6-.5-9.5 4.4-12.8l1.5-1a73 73 0 0 0 3.2-2.2 16 16 0 0 0 6.8-11.4c.3-2 .1-4-.6-6l-.8.6-1.6 1a37 37 0 0 1-22.4 2.7c-5-.7-9.7-2-13.2-6.2Z" />
-    <style>
-        path { fill: #000; }
-        @media (prefers-color-scheme: dark) {
-            path { fill: #FFF; }
-        }
-    </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<title>Jocoso's</title>
+<defs>
+<path id="j" d="M633 138 L843 128 L800 870 C796 1015 712 1130 552 1137 L355 1145 C212 1148 128 1062 128 962 L133 825 L338 816 L326 868 C325 926 350 955 400 953 L495 949 C560 945 593 905 596 850 Z"/>
+<clipPath id="t"><path d="M98 14 L420 6 L500 108 L507 396 L430 500 L92 507 L9 398 L5 116 Z"/></clipPath>
+<linearGradient id="face" gradientUnits="userSpaceOnUse" x1="0" y1="130" x2="0" y2="1147"><stop offset="0" stop-color="#e4e4e4"/><stop offset=".35" stop-color="#c9c9c9"/><stop offset=".68" stop-color="#9c9c9c"/><stop offset="1" stop-color="#77777a"/></linearGradient>
+<linearGradient id="side" gradientUnits="userSpaceOnUse" x1="250" y1="200" x2="700" y2="1230"><stop offset="0" stop-color="#4a4a4d"/><stop offset=".45" stop-color="#1b1b1e"/><stop offset=".74" stop-color="#080c22"/><stop offset=".9" stop-color="#0a35d8"/><stop offset="1" stop-color="#2f7bff"/></linearGradient>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="0" y1="130" x2="0" y2="1147"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c4c4c8"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b6d72"/><stop offset=".5" stop-color="#2a2c31"/><stop offset="1" stop-color="#1f6dff"/></linearGradient>
+<radialGradient id="vig"><stop offset=".25" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#1557ff" stop-opacity=".95"/><stop offset="1" stop-color="#0a2fd0" stop-opacity="0"/></radialGradient>
+<filter id="rock" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="5" seed="11"/><feDiffuseLighting lighting-color="#8b8e95" surfaceScale="9"><feDistantLight azimuth="235" elevation="38"/></feDiffuseLighting><feComponentTransfer><feFuncR type="gamma" amplitude=".62" exponent="1.9"/><feFuncG type="gamma" amplitude=".62" exponent="1.9"/><feFuncB type="gamma" amplitude=".66" exponent="1.9"/></feComponentTransfer></filter>
+<filter id="blur" x="-.2" y="-3" width="1.4" height="7"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="sh" x="-.3" y="-.3" width="1.6" height="1.6"><feGaussianBlur stdDeviation="26"/></filter>
+</defs>
+<g clip-path="url(#t)">
+<rect width="512" height="512" fill="#0b0c0e"/>
+<rect width="512" height="512" filter="url(#rock)"/>
+<path d="M98 14 L420 6 L500 108 L507 396 L430 500 L92 507 L9 398 L5 116 Z M112 40 L38 128 L42 386 L108 474 L414 468 L474 384 L468 122 L404 32 Z" fill="#fff" fill-opacity=".10" fill-rule="evenodd"/>
+<rect width="512" height="512" fill="url(#vig)"/>
+<ellipse cx="256" cy="452" rx="250" ry="62" fill="url(#glow)"/>
+</g>
+<path d="M98 14 L420 6 L500 108 L507 396 L430 500 L92 507 L9 398 L5 116 Z" fill="none" stroke="url(#edge)" stroke-width="6" stroke-linejoin="round"/>
+<path d="M104 459 L410 449 L408 462 L106 472 Z" fill="#1e6bff" filter="url(#blur)"/>
+<path d="M104 459 L410 449 L408 462 L106 472 Z" fill="#a9d4ff"/>
+<g transform="translate(71 9) scale(0.37)">
+<use href="#j" x="60" y="80" fill="#000" filter="url(#sh)"/>
+<g fill="url(#side)"><use href="#j" x="66.0" y="74.0"/><use href="#j" x="61.9" y="69.4"/><use href="#j" x="57.8" y="64.8"/><use href="#j" x="53.6" y="60.1"/><use href="#j" x="49.5" y="55.5"/><use href="#j" x="45.4" y="50.9"/><use href="#j" x="41.2" y="46.2"/><use href="#j" x="37.1" y="41.6"/><use href="#j" x="33.0" y="37.0"/><use href="#j" x="28.9" y="32.4"/><use href="#j" x="24.8" y="27.8"/><use href="#j" x="20.6" y="23.1"/><use href="#j" x="16.5" y="18.5"/><use href="#j" x="12.4" y="13.9"/><use href="#j" x="8.2" y="9.2"/><use href="#j" x="4.1" y="4.6"/></g>
+<use href="#j" fill="url(#face)"/>
+<path d="M633 138 L843 128 L800 870 C796 1015 712 1130 552 1137 L355 1145 C212 1148 128 1062 128 962 L133 825 L338 816 L326 868 C325 926 350 955 400 953 L495 949 C560 945 593 905 596 850 Z" fill="none" stroke="url(#rim)" stroke-width="13" stroke-linejoin="round"/>
+</g>
 </svg>
